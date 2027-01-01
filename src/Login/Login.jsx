@@ -20,6 +20,7 @@ function Login() {
       if (res.status === 200) {
         console.log("res successfully and navigation / userdetails");
         navigate("/userDetails");
+        
       } else {
         console.log("unauthrised token");
       }

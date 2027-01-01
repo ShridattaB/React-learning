@@ -20,11 +20,15 @@ function UserDetails() {
         }),
         credentials: "include", // Include cookies (e.g., accessToken) in the request
       });
+      console.log(res);
+      
       if (!res.status == 200) {
+        console.log("res is not 200");
+        
         navigate(-1);
-      } else {
-        console.log("new access token created");
-      }
+        console.log("somethig wents wrong");
+        
+      } 
       const data = await res.json();
       console.log(data);
       setToken("accessToken", data.accessToken);
@@ -39,9 +43,11 @@ function UserDetails() {
         credentials: "include",
       });
       if (res.status === 401) {
+        console.log("responce is unauthrised so it call Create access Toekn");
+        
         CreateAccesstoken();
       } else {
-        console.log("f");
+        console.log("res is not unauthrised");
       }
       console.log(res);
 
